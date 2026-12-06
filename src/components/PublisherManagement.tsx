@@ -1616,19 +1616,26 @@ export const PublisherManagement: React.FC<PublisherManagementProps> = ({ curren
                                 >
                                   {p.name}
                                 </button>
-                                {!p.is_active && (
-                                  <span style={{
-                                    fontSize: '0.66rem',
-                                    fontWeight: 700,
-                                    background: 'rgba(156, 163, 175, 0.2)',
-                                    color: 'var(--text-muted)',
-                                    padding: '1px 5px',
-                                    borderRadius: 4,
-                                    whiteSpace: 'nowrap'
-                                  }}>
-                                    무활동
-                                  </span>
-                                )}
+                                {!p.is_active && (() => {
+                                  const isTransferred = isTransferredPublisher(p);
+                                  const reason = (p.deactivated_reason || '').trim();
+                                  const badgeLabel = isTransferred
+                                    ? (reason.includes('사망') ? '사망' : reason === '기타' ? '기타' : '이사/전출')
+                                    : '무활동';
+                                  return (
+                                    <span style={{
+                                      fontSize: '0.66rem',
+                                      fontWeight: 700,
+                                      background: isTransferred ? 'rgba(244, 63, 94, 0.12)' : 'rgba(156, 163, 175, 0.2)',
+                                      color: isTransferred ? 'var(--accent-rose)' : 'var(--text-muted)',
+                                      padding: '1px 5px',
+                                      borderRadius: 4,
+                                      whiteSpace: 'nowrap'
+                                    }}>
+                                      {badgeLabel}
+                                    </span>
+                                  );
+                                })()}
                               </div>
                             </td>
 
